@@ -3,7 +3,7 @@ Contributors: shinephp
 Tags: user, role, editor, security, access
 Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 4.67
+Stable tag: 4.67.1
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -77,10 +77,13 @@ If you wish to check available translations or help with plugin translation to y
 
 == Changelog =
 
+= [4.67.1] 16.11.2026 =
+* Security fix: User profile page: a user with the "promote_users" capability could assign themselves or others roles with capabilities beyond their own by crafting a POST request to their own profile page. The self-assignment guard and critical-capability check introduced in 4.67 for the Users page role-assignment actions are now applied to the profile_update path as well. Thanks to Ahmed Mahmoud (Haktrak Networks) and Brandlion Cyber for the responsible disclosure.
+
 = [4.67] 04.11.2026 =
 * Security fix: Users page: Change Role, Grant Role, Add Role: a user with the "promote_users" capability could grant themselves (or others) roles with capabilities beyond their own, when custom high-privilege roles existed on the site. Role assignment now requires that the acting user already holds all critical capabilities of the target role; self-assignment of roles is no longer allowed. Thanks to Ahmed Mahmoud (Haktrak Networks) for the responsible disclosure.
 * New: custom filter 'ure_get_critical_capabilities' allows to modify the list of critical capabilities used for the role assignment check. 'manage_options', 'activate_plugins', 'delete_plugins', 'edit_users', 'delete_users' capabilities are under control by default.
-* Fix: "Without role" button on the Users page stopped working (showed "Please select at least one item to perform this action on." after role selection). 
+* Fix: "Without role" button on the Users page stopped working (showed "Please select at least one item to perform this action on." after role selection).
 * Update: allow users with only the 'promote_users' capability to use the "Without role" button.
 
 = [4.66.3] 26.10.2026 =
@@ -96,6 +99,9 @@ File changelog.txt contains the full list of changes.
 You can find more information about "User Role Editor" plugin at [this page](https://role-editor.com/documentation/)
 
 == Upgrade Notice ==
+
+= [4.67.1] 16.11.2026 =
+* Security fix: User profile page: a user with the "promote_users" capability could assign themselves or others roles with capabilities beyond their own by crafting a POST request to their own profile page. The self-assignment guard and critical-capability check introduced in 4.67 for the Users page role-assignment actions are now applied to the profile_update path as well. Thanks to Ahmed Mahmoud (Haktrak Networks) and Brandlion Cyber for the responsible disclosure.
 
 = [4.67] 04.11.2026 =
 * Security fix: Sites with new custom and modified user roles could be affected. Users page: Change Role, Grant Role, Add Role: a user with the "promote_users" capability could grant themselves (or others) roles with capabilities beyond their own, when custom high-privilege roles existed on the site. Role assignment now requires that the acting user already holds all critical capabilities of the target role; self-assignment of roles is no longer allowed. Thanks to Ahmed Mahmoud (Haktrak Networks) for the responsible disclosure.
